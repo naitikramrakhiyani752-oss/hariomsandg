@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Booking System</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:
+            linear-gradient(135deg,#0f172a,#111827,#1e1b4b);
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+            width:100%;
+            padding:25px 60px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:700;
+            letter-spacing:1px;
+        }
+
+        .logo span{
+            color:#8b5cf6;
+        }
+
+        .nav-btn{
+            padding:12px 22px;
+            border:none;
+            border-radius:14px;
+            background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+            color:white;
+            font-size:15px;
+            cursor:pointer;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .nav-btn:hover{
+            transform:scale(1.05);
+        }
+
+        /* HERO */
+
+        .dashboard{
+            padding:40px 60px 60px;
+        }
+
+        .title{
+            font-size:55px;
+            font-weight:700;
+            margin-bottom:15px;
+            line-height:1.2;
+        }
+
+        .title span{
+            color:#8b5cf6;
+        }
+
+        .subtitle{
+            color:#cbd5e1;
+            font-size:18px;
+            margin-bottom:50px;
+            max-width:700px;
+            line-height:1.7;
+        }
+
+        /* CARDS */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:28px;
+        }
+
+        .card{
+            position:relative;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:28px;
+            padding:35px 30px;
+            text-decoration:none;
+            color:white;
+            overflow:hidden;
+            transition:0.4s;
+            backdrop-filter:blur(18px);
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            border-color:rgba(255,255,255,0.2);
+            box-shadow:0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .card::before{
+            content:"";
+            position:absolute;
+            width:180px;
+            height:180px;
+            background:rgba(255,255,255,0.05);
+            border-radius:50%;
+            top:-70px;
+            right:-70px;
+        }
+
+        .icon-box{
+            width:75px;
+            height:75px;
+            border-radius:22px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin-bottom:25px;
+            font-size:30px;
+        }
+
+        .booking{
+            background:linear-gradient(135deg,#8b5cf6,#7c3aed);
+        }
+
+        .search{
+            background:linear-gradient(135deg,#06b6d4,#0891b2);
+        }
+
+        .delivery{
+            background:linear-gradient(135deg,#f59e0b,#d97706);
+        }
+
+        .return{
+            background:linear-gradient(135deg,#ef4444,#dc2626);
+        }
+
+        .card h2{
+            font-size:28px;
+            margin-bottom:12px;
+            position:relative;
+            z-index:2;
+        }
+
+        .card p{
+            color:#dbeafe;
+            line-height:1.7;
+            font-size:15px;
+            position:relative;
+            z-index:2;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            .navbar{
+                padding:20px;
+            }
+
+            .dashboard{
+                padding:30px 20px 40px;
+            }
+
+            .title{
+                font-size:40px;
+            }
+
+            .cards{
+                grid-template-columns:1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Hariom<span>S&G</span>
+        </div>
+
+        
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard">
+
+        <h1 class="title">
+            ETHNIC WEAR <span>MANAGEMENT SYSTEM</span>
+        </h1>
+
+        <p class="subtitle">
+            Manage bookings, deliveries, returns and inventory
+        </p>
+
+        <div class="cards">
+
+            <!-- BOOKING -->
+
+            <a href="/book" class="card">
+
+                <div class="icon-box booking">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                </div>
+
+                <h2>Booking</h2>
+
+                <p>
+                    Create and manage bookings with image upload,
+                    smart scheduling and inventory tracking.
+                </p>
+
+            </a>
+
+            <!-- SEARCH -->
+
+            <a href="/search" class="card">
+
+                <div class="icon-box search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <h2>Search</h2>
+
+                <p>
+                    Instantly check availability using smart filters,
+                    date matching and product search.
+                </p>
+
+            </a>
+
+            <!-- DELIVERY -->
+
+            <a href="/delivery" class="card">
+
+                <div class="icon-box delivery">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+
+                <h2>Delivery</h2>
+
+                <p>
+                    Track upcoming deliveries and manage customer
+                    handovers professionally.
+                </p>
+
+            </a>
+
+            <!-- RETURN -->
+
+            <a href="/return" class="card">
+
+                <div class="icon-box return">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </div>
+
+                <h2>Return</h2>
+
+                <p>
+                    Monitor return schedules and maintain proper
+                    inventory flow records.
+                </p>
+
+            </a>
+            <!-- ALL BOOKINGS -->
+
+             <a href="/all_bookings" class="card">
+
+                 <div class="icon-box booking">
+                    <i class="fa-solid fa-table-list"></i>
+                 </div>
+
+                 <h2>All Bookings</h2>
+
+                <p>
+                  View, manage and edit all booking records
+                  with complete inventory visibility.
+                </p>
+
+             </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
