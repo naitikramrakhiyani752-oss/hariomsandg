@@ -39,8 +39,6 @@ def book():
         # FORM DATA
         specification = request.form['specification']
         pant_name = request.form['pant_name']
-        specification2 = request.form.get('specification2', '')
-        size = request.form.get('size', '')
         delivery_date = request.form['delivery_date']
         return_date = request.form['return_date']
 
@@ -245,20 +243,16 @@ def book():
                 image_path,
                 specification,
                 pant_name,
-                specification2,
-                size,
                 delivery_date,
                 return_date
             )
 
-            VALUES (%s, %s, %s, %s, %s,%s,%s)
+            VALUES (%s, %s, %s, %s, %s)
             """,
             (
                 db_image_path,
                 specification,
                 pant_name,
-                specification2,
-                size,
                 delivery_date,
                 return_date
             )
@@ -485,8 +479,6 @@ def edit_booking(id):
 
         specification = request.form['specification']
         pant_name = request.form['pant_name']
-        specification2 = request.form.get('specification2', '')
-        size = request.form.get('size', '')
         delivery_date = request.form['delivery_date']
         return_date = request.form['return_date']
 
@@ -496,18 +488,13 @@ def edit_booking(id):
             SET
                 specification = %s,
                 pant_name = %s,
-                specification2 = %s,
-                size = %s,
                 delivery_date = %s,
                 return_date = %s
             WHERE id = %s
             """,
-            
             (
                 specification,
                 pant_name,
-                specification2,
-                size,
                 delivery_date,
                 return_date,
                 id
